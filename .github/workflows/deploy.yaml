@@ -5,7 +5,7 @@ on:
         branches: [main]
 
 permissions:
-    contents: write # обязательно для создания релизов
+    contents: write
 
 jobs:
     release:
@@ -32,14 +32,14 @@ jobs:
             - name: Create release and upload dist.zip
               uses: softprops/action-gh-release@v2
               with:
-                  tag_name: v-auto-${{ github.run_number }} # или v${{ github.run_number }}
-                  name: Auto release from main # ${{ github.run_number }}
+                  tag_name: v-auto-${{ github.run_number }}
+                  name: Auto release from main
                   body: |
                       Automated build from commit ${{ github.sha }}
                       - Build & zip ran successfully
                   draft: false
                   prerelease: false
-                  generate_release_notes: true # красиво генерит changelog из коммитов
-                  files: dist.zip # ← твой файл!
+                  generate_release_notes: true
+                  files: dist.zip
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
