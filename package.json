@@ -4,7 +4,8 @@
     "main": "index.js",
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1",
-        "build": "gulp build"
+        "build": "gulp build",
+        "zip": "node deployFiles.js"
     },
     "keywords": [],
     "author": "",

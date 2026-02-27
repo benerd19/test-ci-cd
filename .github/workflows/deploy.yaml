@@ -1,0 +1,45 @@
+name: Build → Zip → Release
+
+on:
+    push:
+        branches: [main]
+
+permissions:
+    contents: write # обязательно для создания релизов
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '20'
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Build (copy files to dist)
+              run: npm run build
+
+            - name: Create zip
+              run: npm run zip
+
+            - name: Create release and upload dist.zip
+              uses: softprops/action-gh-release@v2
+              with:
+                  tag_name: v-auto-${{ github.run_number }} # или v${{ github.run_number }}
+                  name: Auto release from main # ${{ github.run_number }}
+                  body: |
+                      Automated build from commit ${{ github.sha }}
+                      - Build & zip ran successfully
+                  draft: false
+                  prerelease: false
+                  generate_release_notes: true # красиво генерит changelog из коммитов
+                  files: dist.zip # ← твой файл!
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
